@@ -1,6 +1,6 @@
 # Project roadmap
 
-Phase 1 is complete. Phase 2 has begun with offline extraction. Planned deliverables below describe acceptance conditions. Automated collection and training each require documented permission for that use.
+Phase 1 is complete. Phase 2 has verified the offline collection pipeline. Planned deliverables below describe acceptance conditions. Automated collection and training each require documented permission for that use.
 
 ## Phase 1 — Project Foundation
 
@@ -37,10 +37,12 @@ See the [Phase 1 completion report](project_foundation/phase_01_completion_repor
 |---|---|
 | DC-03.1 | Complete. [Multi-page extraction and overlap experiments](../notebooks/02_multi_page_extraction.ipynb) |
 | DC-03.2 | Complete offline. [Schema v1.0](data_collection/raw_schema_v1.md) and [validation tests](../tests/test_schema.py) address CR-02 for selected fields. Unselected keys are inventoried without inferring novelty. |
-| DC-03.3 | Unverified. No separately identified scope or acceptance criteria were found in the repository. |
+| DC-03.3 — Collection Pipeline Design | Complete offline. [Collection Design v1.0](data_collection/dc_03_3_collection_design.md) documents the implemented pipeline and acceptance criteria. |
 | DC-03.4 | Complete. [Reusable intra-batch deduplication](data_collection/dc_03_4_deduplication.md) |
 | DC-03.5 | Complete. [Offline collector and failure handling](data_collection/dc_03_5_offline_collection.md) |
 | DC-03.6 | Complete. [Integration and reproducibility checks](data_collection/dc_03_6_integration_verification.md) |
+
+DC-03.1 through DC-03.6 are complete for local snapshots. **DC-03 remains open.** DC-03.7 — Governance & HTTP Acquisition is pending. Automated acquisition requires a documented permissions decision.
 
 ## Phase 3 — Data Analysis
 
