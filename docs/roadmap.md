@@ -48,9 +48,10 @@ DC-03.1 through DC-03.6 are complete for local snapshots. **DC-03 remains open.*
 
 | Milestone | Status and evidence |
 |---|---|
-| DC-03.7.1 | [Governance review](data_collection/dc_03_7_1_governance.md) open. Exact robots.txt restrictions and collection and training permissions remain unverified. |
+| DC-03.7.1 | [Governance review](data_collection/dc_03_7_1_governance.md) open. Owner-supplied robots.txt restrictions recorded. Host-specific verification and permissions remain unresolved. |
 | DC-03.7.2 | [HTTP Acquisition Design v1.0](data_collection/dc_03_7_2_http_design.md) documented. |
 | DC-03.7.3 | [HTTP client](data_collection/dc_03_7_3_http_client.md) complete for mocked transport tests. Chotot access remains disabled. |
+| DC-03.7.4 | [Pagination and pipeline integration](data_collection/dc_03_7_4_acquisition_pipeline.md) complete for offline verification with mocked HTTP. Live acquisition remains blocked. |
 
 ## Phase 3 — Data Analysis
 

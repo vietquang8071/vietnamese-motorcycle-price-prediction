@@ -15,13 +15,32 @@ information. These project restrictions establish no third-party permission.
 - The five saved listing pages each contain a robots meta tag with
   `index, follow`. That page metadata says nothing about applicable
   robots.txt path restrictions for a particular crawler.
-- No saved robots.txt or record of its specific directives was found in the
-  repository. The applicable user agents, restricted paths and rule dates
-  remain unverified. No live check was performed. Do not infer that any
-  listing path or query is allowed.
 - Automated collection, retention, model training and redistribution rights
   remain unconfirmed. Public visibility and educational intent alone do not
   authorize these uses.
+
+## Owner-provided robots.txt evidence
+
+The project owner supplied the following excerpt attributed to
+[www.chotot.com/robots.txt](https://www.chotot.com/robots.txt).
+No independent retrieval or verification date is available.
+
+```text
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /*page=
+Disallow: /*limit=
+Disallow: /*price=
+Disallow: /*sort=
+```
+
+The supplied wildcard rules disallow URLs matching the four patterns,
+including query-based pagination using `page=`. The project treats
+`ai-train=no` as a negative training signal. Neither `search=yes` nor
+`ai-input=yes` grants permission to collect a dataset or train a model.
+This excerpt concerns the www host. It does not establish the rules for
+xe.chotot.com or authorize other paths. The client continues to block
+chotot.com and all its subdomains.
 
 Before enabling access, document the applicable host's dated robots.txt
 rules, terms, collection permission, permitted paths and limits, and

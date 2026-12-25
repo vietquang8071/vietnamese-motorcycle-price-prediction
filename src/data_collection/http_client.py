@@ -95,16 +95,20 @@ class HttpClient:
                 time.sleep(delay)
         self._last_start = time.monotonic()
 
-    def get_html(self, url: str) -> str:
-        """Fetch one permitted HTML document or raise AcquisitionError."""
+    def validate_url(self, url: str) -> None:
+        """Check the configured exact destination policy without sending a request."""
         if self._closed:
             raise RuntimeError("HTTP client is closed")
+        if not isinstance(url, str) or url not in self._allowed:
+            raise AcquisitionError("Destination is not permitted")
+
+    def get_html(self, url: str) -> str:
+        """Fetch one permitted HTML document or raise AcquisitionError."""
         visited = set()
         retries = 0
         backoff = 0
         while True:
-            if url not in self._allowed:
-                raise AcquisitionError("Destination is not permitted")
+            self.validate_url(url)
             visited.add(url)
             self._wait(backoff)
             status = None
