@@ -1,0 +1,139 @@
+{
+  "B_groups_with_multiple_A": 214,
+  "B_groups_with_multiple_known_locations": 212,
+  "C_complete_core_maximum": 5,
+  "C_missing_core_maximum": 8,
+  "artifact_sha256": {
+    "audit": "d8c9be796409e3c0095e57604019871ca3935bf00b0772dd00adc0cbeaf19d56",
+    "eligible": "db81b59b4ec393a70ae04e8c651f0f6a5464c8a85b5c29bd09963264936d602c",
+    "metadata": "10b738d92e702355885d8fc58c49ab95d3f2e82e751e0057ca6955116ed90de2"
+  },
+  "cleaning_report_sha256": "926ffbf1f44b09457d7545a3aafcc32572a22bedcaefa68903be36699bfa1b50",
+  "core_ineligible": 1983,
+  "dataset": "ropali/used-bike-price-in-india",
+  "groups_crossing_C": {
+    "A": 0,
+    "A_complete": 0,
+    "B": 0
+  },
+  "missing_by_predictor": {
+    "kms_driven": 1983,
+    "location": 19,
+    "mileage_kmpl": 975,
+    "model_name": 0,
+    "model_year": 0,
+    "owner": 0,
+    "power_bhp": 453
+  },
+  "policies": {
+    "A": {
+      "grouped_percent": 8.7784,
+      "grouped_records": 687,
+      "grouped_with_missing_key": 576,
+      "groups": 7416,
+      "maximum": 8,
+      "missing_key": 3054,
+      "multi_groups": 277,
+      "pairs": 641,
+      "records": 7826,
+      "singleton_groups": 7139,
+      "singleton_records": 7139,
+      "size_histogram": {
+        "1": 7139,
+        "2": 203,
+        "3": 41,
+        "4": 17,
+        "5": 8,
+        "6": 7,
+        "8": 1
+      },
+      "size_quantiles": {
+        "0.5": 1.0,
+        "0.9": 1.0,
+        "0.95": 1.0,
+        "0.99": 2.0
+      }
+    },
+    "A_complete": {
+      "grouped_percent": 1.4183,
+      "grouped_records": 111,
+      "grouped_with_missing_key": 0,
+      "groups": 7770,
+      "maximum": 3,
+      "missing_key": 3054,
+      "multi_groups": 55,
+      "pairs": 57,
+      "records": 7826,
+      "singleton_groups": 7715,
+      "singleton_records": 7715,
+      "size_histogram": {
+        "1": 7715,
+        "2": 54,
+        "3": 1
+      },
+      "size_quantiles": {
+        "0.5": 1.0,
+        "0.9": 1.0,
+        "0.95": 1.0,
+        "0.99": 1.0
+      }
+    },
+    "B": {
+      "grouped_percent": 7.4623,
+      "grouped_records": 584,
+      "grouped_with_missing_key": 0,
+      "groups": 7510,
+      "maximum": 5,
+      "missing_key": 1983,
+      "multi_groups": 268,
+      "pairs": 377,
+      "records": 7826,
+      "singleton_groups": 7242,
+      "singleton_records": 7242,
+      "size_histogram": {
+        "1": 7242,
+        "2": 230,
+        "3": 31,
+        "4": 4,
+        "5": 3
+      },
+      "size_quantiles": {
+        "0.5": 1.0,
+        "0.9": 1.0,
+        "0.95": 1.0,
+        "0.99": 2.0
+      }
+    },
+    "C": {
+      "grouped_percent": 14.6179,
+      "grouped_records": 1144,
+      "grouped_with_missing_key": 560,
+      "groups": 7164,
+      "maximum": 8,
+      "missing_key": 1983,
+      "multi_groups": 482,
+      "pairs": 953,
+      "records": 7826,
+      "singleton_groups": 6682,
+      "singleton_records": 6682,
+      "size_histogram": {
+        "1": 6682,
+        "2": 371,
+        "3": 71,
+        "4": 21,
+        "5": 11,
+        "6": 7,
+        "8": 1
+      },
+      "size_quantiles": {
+        "0.5": 1.0,
+        "0.9": 1.0,
+        "0.95": 2.0,
+        "0.99": 3.0
+      }
+    }
+  },
+  "population": "eligible",
+  "shared_pairs_A_B": 65,
+  "version": 1
+}
