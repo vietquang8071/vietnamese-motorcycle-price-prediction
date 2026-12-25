@@ -3,6 +3,8 @@ import json
 import pandas as pd
 from bs4 import BeautifulSoup
 
+from .schema import validate_listing_schema
+
 RAW_FIELDS = [
     # Vehicle attributes
     "motorbikebrand",
@@ -161,3 +163,15 @@ def parse_page(html: str) -> pd.DataFrame:
     df = pd.DataFrame(records, columns=RAW_FIELDS)
 
     return df
+
+
+def parse_page_with_validation(html: str) -> tuple[pd.DataFrame, dict, list[dict]]:
+    """Return frame, page report and original listings even on field errors.
+
+    Structural errors propagate from extraction. Check report["status"] before
+    accepting the page. The frame is a projection for inspection.
+    """
+    listings = extract_listings(extract_next_data(html))
+    report = validate_listing_schema(listings)
+    frame = pd.DataFrame(select_fields(listings), columns=RAW_FIELDS)
+    return frame, report, listings

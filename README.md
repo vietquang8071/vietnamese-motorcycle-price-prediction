@@ -16,7 +16,9 @@ The [five-phase roadmap](docs/roadmap.md) covers Project Foundation, Data Engine
 
 ## Project Status
 
-[Phase 1](docs/project_foundation/phase_01_completion_report.md) is complete. [Problem Definition V1](docs/problem_definition.md) defines the prediction task. Phase 2 currently supports [offline single-page extraction](docs/data_collection/dc_02_single_page_extraction.md). The observed sample contained only used motorcycles. No trained model or prediction API is available.
+[Phase 1](docs/project_foundation/phase_01_completion_report.md) is complete. [Problem Definition V1](docs/problem_definition.md) defines the prediction task. Phase 2 supports [offline multi-page collection](docs/data_collection/dc_03_5_offline_collection.md), including per-page validation and intra-batch deduplication. No trained model or prediction API is available.
+
+DC-03.1 through DC-03.6 are complete for the offline scope. [DC-03.3 — Collection Pipeline Design](docs/data_collection/dc_03_3_collection_design.md) documents the implemented workflow and links each milestone to its evidence. [DC-03.6 verification](docs/data_collection/dc_03_6_integration_verification.md) reproduced 110 observations and 100 distinct listing IDs from five saved pages. The [notebook](notebooks/02_multi_page_extraction.ipynb) requires those local snapshots.
 
 ## Setup and tests
 
@@ -33,4 +35,4 @@ Development requirements include runtime dependencies. Mandatory tests work offl
 
 ## Limitations
 
-Asking prices cannot establish actual transaction prices or collateral liquidation values. DC-03 will assess governance and multi-page collection design. Automated collection and model training require verified permissions.
+Asking prices cannot establish actual transaction prices or collateral liquidation values. DC-03 remains open. DC-03.7 — Governance & HTTP Acquisition is pending. Automated collection and model training each require verified permission.
