@@ -1,0 +1,69 @@
+{
+  "rows": 7857,
+  "columns": 8,
+  "column_names": [
+    "model_name",
+    "model_year",
+    "kms_driven",
+    "owner",
+    "location",
+    "mileage",
+    "power",
+    "price"
+  ],
+  "dtypes": {
+    "model_name": "str",
+    "model_year": "int64",
+    "kms_driven": "str",
+    "owner": "str",
+    "location": "str",
+    "mileage": "str",
+    "power": "str",
+    "price": "int64"
+  },
+  "missing": {
+    "model_name": 0,
+    "model_year": 0,
+    "kms_driven": 0,
+    "owner": 0,
+    "location": 19,
+    "mileage": 11,
+    "power": 31,
+    "price": 0
+  },
+  "missing_percent": {
+    "model_name": 0.0,
+    "model_year": 0.0,
+    "kms_driven": 0.0,
+    "owner": 0.0,
+    "location": 0.24182257859233805,
+    "mileage": 0.14000254550082727,
+    "power": 0.3945526282296042,
+    "price": 0.0
+  },
+  "distinct_nonmissing": {
+    "model_name": 1724,
+    "model_year": 36,
+    "kms_driven": 1801,
+    "owner": 4,
+    "location": 561,
+    "mileage": 117,
+    "power": 272,
+    "price": 1627
+  },
+  "exact_duplicates": 0,
+  "duplicate_percent": 0.0,
+  "distinct_rows": 7857,
+  "target": {
+    "present": 7857,
+    "numeric": 7857,
+    "missing": 0,
+    "non_numeric_or_nonfinite": 0,
+    "zero": 31,
+    "negative": 0,
+    "min": 0.0,
+    "max": 3000000.0
+  },
+  "file_size_bytes": 727407,
+  "sha256": "9ec4441163abb7092e1c752f7b37a071d92a2c4ab107a5292366e2b34681975a"
+}
