@@ -1,0 +1,505 @@
+{
+  "accepted_rpm": 11,
+  "artifacts": {
+    "audit": {
+      "columns": [
+        "source_id",
+        "model_name",
+        "model_year",
+        "kms_driven",
+        "owner",
+        "location",
+        "mileage_kmpl",
+        "power_bhp",
+        "price_inr"
+      ],
+      "dtypes": {
+        "kms_driven": "Float64",
+        "location": "string",
+        "mileage_kmpl": "Float64",
+        "model_name": "string",
+        "model_year": "Int64",
+        "owner": "string",
+        "power_bhp": "Float64",
+        "price_inr": "Float64",
+        "source_id": "string"
+      },
+      "path": "data/interim/kaggle/used_bikes_india/1/cleaned_audit.csv",
+      "rows": 7857,
+      "sha256": "d8c9be796409e3c0095e57604019871ca3935bf00b0772dd00adc0cbeaf19d56"
+    },
+    "eligible": {
+      "columns": [
+        "model_name",
+        "model_year",
+        "kms_driven",
+        "owner",
+        "location",
+        "mileage_kmpl",
+        "power_bhp",
+        "price_inr"
+      ],
+      "dtypes": {
+        "kms_driven": "Float64",
+        "location": "string",
+        "mileage_kmpl": "Float64",
+        "model_name": "string",
+        "model_year": "Int64",
+        "owner": "string",
+        "power_bhp": "Float64",
+        "price_inr": "Float64"
+      },
+      "path": "data/processed/kaggle/used_bikes_india/1/used_bikes_india_clean.csv",
+      "rows": 7826,
+      "sha256": "db81b59b4ec393a70ae04e8c651f0f6a5464c8a85b5c29bd09963264936d602c"
+    },
+    "metadata": {
+      "columns": [
+        "source_id",
+        "model_name_reason",
+        "model_year_reason",
+        "kms_driven_reason",
+        "owner_reason",
+        "location_reason",
+        "mileage_kmpl_reason",
+        "power_bhp_reason",
+        "price_inr_reason",
+        "eligible",
+        "eligible_position",
+        "exclusion_reason"
+      ],
+      "dtypes": {
+        "eligible": "bool",
+        "eligible_position": "Int64",
+        "exclusion_reason": "string",
+        "kms_driven_reason": "string",
+        "location_reason": "string",
+        "mileage_kmpl_reason": "string",
+        "model_name_reason": "string",
+        "model_year_reason": "string",
+        "owner_reason": "string",
+        "power_bhp_reason": "string",
+        "price_inr_reason": "string",
+        "source_id": "string"
+      },
+      "path": "data/interim/kaggle/used_bikes_india/1/cleaning_audit.csv",
+      "rows": 7857,
+      "sha256": "10b738d92e702355885d8fc58c49ab95d3f2e82e751e0057ca6955116ed90de2"
+    }
+  },
+  "audit_nulls": {
+    "kms_driven": 1988,
+    "location": 19,
+    "mileage_kmpl": 978,
+    "model_name": 0,
+    "model_year": 0,
+    "owner": 0,
+    "power_bhp": 459,
+    "price_inr": 31
+  },
+  "dataset_id": "ropali/used-bike-price-in-india",
+  "distance_mileage_prefix": 1985,
+  "distance_yes": 3,
+  "duplicates": {
+    "complete_predictors": {
+      "affected": 111,
+      "excess": 56,
+      "groups": 55
+    },
+    "constant_price_groups": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "different_prices": {
+      "affected": 691,
+      "excess": 412,
+      "groups": 279
+    },
+    "eligible_predictors": {
+      "affected": 687,
+      "excess": 410,
+      "groups": 277
+    },
+    "normalized": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "original": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "original_predictors": {
+      "affected": 691,
+      "excess": 411,
+      "groups": 280
+    },
+    "parsed": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "proxy": {
+      "affected": 584,
+      "excess": 316,
+      "groups": 268
+    },
+    "same_price": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    }
+  },
+  "eligible_nulls": {
+    "kms_driven": 1983,
+    "location": 19,
+    "mileage_kmpl": 975,
+    "model_name": 0,
+    "model_year": 0,
+    "owner": 0,
+    "power_bhp": 453,
+    "price_inr": 0
+  },
+  "extrema": {
+    "kms_driven": [
+      0.0,
+      1000000.0
+    ],
+    "mileage_kmpl": [
+      5.0,
+      104.0
+    ],
+    "model_year": [
+      1950.0,
+      2021.0
+    ],
+    "power_bhp": [
+      7.0,
+      197.3
+    ],
+    "price_inr": [
+      2000.0,
+      3000000.0
+    ]
+  },
+  "governance": "Offline cleaning only. Training, redistribution, commercial and deployment rights unverified.",
+  "grouping": {
+    "complete_predictors": "Audit rows with all seven predictors present",
+    "constant_price_groups": "Audit predictor groups with one target state",
+    "different_prices": "Audit predictor groups with multiple target states including null",
+    "eligible_predictors": "Eligible predictor groups with multiple prices",
+    "normalized": "All source rows, eight NFC whitespace-normalized strings",
+    "original": "All source rows, eight decoded strings",
+    "original_predictors": "All source rows, seven decoded predictors",
+    "parsed": "All audit rows, eight canonical fields",
+    "proxy": "Audit rows with complete model name, year, distance and owner",
+    "same_price": "All audit rows, repeated combinations of predictors and target"
+  },
+  "input_bytes": 727407,
+  "input_columns": [
+    "model_name",
+    "model_year",
+    "kms_driven",
+    "owner",
+    "location",
+    "mileage",
+    "power",
+    "price"
+  ],
+  "input_rows": 7857,
+  "limitations": [
+    "Unknown price stage",
+    "Repeated attributes do not establish vehicle identity",
+    "Null keys compare equal except in complete predictor and proxy diagnostics"
+  ],
+  "location_descriptors": 43,
+  "model_names": {
+    "collisions": 6,
+    "normalized": 1718,
+    "original": 1724
+  },
+  "normalized_changes": {
+    "kms_driven": 0,
+    "location": 0,
+    "mileage": 7846,
+    "model_name": 57,
+    "model_year": 0,
+    "owner": 0,
+    "power": 0,
+    "price": 0
+  },
+  "normalized_empty": {
+    "kms_driven": 0,
+    "location": 19,
+    "mileage": 738,
+    "model_name": 0,
+    "model_year": 0,
+    "owner": 0,
+    "power": 31,
+    "price": 0
+  },
+  "numeric": {
+    "kms_driven": {
+      "failed": 1988,
+      "invalid": 0,
+      "missing": 0,
+      "parsed": 5869,
+      "valid": 5869
+    },
+    "mileage": {
+      "failed": 240,
+      "invalid": 0,
+      "missing": 738,
+      "parsed": 6879,
+      "valid": 6879
+    },
+    "model_year": {
+      "failed": 0,
+      "invalid": 0,
+      "missing": 0,
+      "parsed": 7857,
+      "valid": 7857
+    },
+    "power": {
+      "failed": 428,
+      "invalid": 0,
+      "missing": 31,
+      "parsed": 7398,
+      "valid": 7398
+    },
+    "price": {
+      "failed": 0,
+      "invalid": 31,
+      "missing": 0,
+      "parsed": 7857,
+      "valid": 7826
+    }
+  },
+  "original_empty": {
+    "kms_driven": 0,
+    "location": 19,
+    "mileage": 11,
+    "model_name": 0,
+    "model_year": 0,
+    "owner": 0,
+    "power": 31,
+    "price": 0
+  },
+  "population": {
+    "audit": 7857,
+    "duplicate_removals": 0,
+    "eligible": 7826,
+    "excluded": 31,
+    "exclusions": {
+      "ZERO_TARGET": 31
+    },
+    "outlier_removals": 0,
+    "raw": 7857
+  },
+  "reason_counts": {
+    "kms_driven": {
+      "SOURCE_FIELD_CONTAMINATION": 1985,
+      "UNSUPPORTED_FORMAT": 3,
+      "ZERO_DISTANCE_REVIEW": 1
+    },
+    "location": {
+      "MISSING_SOURCE": 19
+    },
+    "mileage_kmpl": {
+      "MISSING_SOURCE": 11,
+      "RANGE": 82,
+      "SOURCE_FIELD_CONTAMINATION": 36,
+      "UNSUPPORTED_FORMAT": 4,
+      "UNSUPPORTED_UNIT": 118,
+      "WHITESPACE_ONLY": 727
+    },
+    "model_name": {},
+    "model_year": {
+      "YEAR_REVIEW": 4
+    },
+    "owner": {},
+    "power_bhp": {
+      "MISSING_SOURCE": 31,
+      "RANGE": 1,
+      "UNSUPPORTED_FORMAT": 42,
+      "UNSUPPORTED_UNIT": 385
+    },
+    "price_inr": {
+      "ZERO_TARGET": 31
+    }
+  },
+  "rows_with_null": 3085,
+  "rules_version": 1,
+  "sha256": "9ec4441163abb7092e1c752f7b37a071d92a2c4ab107a5292366e2b34681975a",
+  "source_version": 1,
+  "total_nulls": 3475,
+  "verification": {
+    "all_matched": true,
+    "expected": {
+      "accepted_rpm": 11,
+      "audit_nulls": {
+        "kms_driven": 1988,
+        "location": 19,
+        "mileage_kmpl": 978,
+        "model_name": 0,
+        "model_year": 0,
+        "owner": 0,
+        "power_bhp": 459,
+        "price_inr": 31
+      },
+      "distance_mileage_prefix": 1985,
+      "distance_yes": 3,
+      "duplicates": {
+        "complete_predictors": {
+          "affected": 111,
+          "excess": 56,
+          "groups": 55
+        },
+        "constant_price_groups": {
+          "affected": 0,
+          "excess": 0,
+          "groups": 0
+        },
+        "different_prices": {
+          "affected": 691,
+          "excess": 412,
+          "groups": 279
+        },
+        "eligible_predictors": {
+          "affected": 687,
+          "excess": 410,
+          "groups": 277
+        },
+        "normalized": {
+          "affected": 0,
+          "excess": 0,
+          "groups": 0
+        },
+        "original": {
+          "affected": 0,
+          "excess": 0,
+          "groups": 0
+        },
+        "original_predictors": {
+          "affected": 691,
+          "excess": 411,
+          "groups": 280
+        },
+        "parsed": {
+          "affected": 0,
+          "excess": 0,
+          "groups": 0
+        },
+        "proxy": {
+          "affected": 584,
+          "excess": 316,
+          "groups": 268
+        },
+        "same_price": {
+          "affected": 0,
+          "excess": 0,
+          "groups": 0
+        }
+      },
+      "eligible_nulls": {
+        "kms_driven": 1983,
+        "location": 19,
+        "mileage_kmpl": 975,
+        "model_name": 0,
+        "model_year": 0,
+        "owner": 0,
+        "power_bhp": 453,
+        "price_inr": 0
+      },
+      "extrema": {
+        "kms_driven": [
+          0,
+          1000000
+        ],
+        "mileage_kmpl": [
+          5,
+          104
+        ],
+        "model_year": [
+          1950,
+          2021
+        ],
+        "power_bhp": [
+          7,
+          197.3
+        ],
+        "price_inr": [
+          2000,
+          3000000
+        ]
+      },
+      "model_names": {
+        "collisions": 6,
+        "normalized": 1718,
+        "original": 1724
+      },
+      "normalized_changes": {
+        "kms_driven": 0,
+        "location": 0,
+        "mileage": 7846,
+        "model_name": 57,
+        "model_year": 0,
+        "owner": 0,
+        "power": 0,
+        "price": 0
+      },
+      "numeric": {
+        "kms_driven": {
+          "failed": 1988,
+          "invalid": 0,
+          "missing": 0,
+          "parsed": 5869,
+          "valid": 5869
+        },
+        "mileage": {
+          "failed": 240,
+          "invalid": 0,
+          "missing": 738,
+          "parsed": 6879,
+          "valid": 6879
+        },
+        "model_year": {
+          "failed": 0,
+          "invalid": 0,
+          "missing": 0,
+          "parsed": 7857,
+          "valid": 7857
+        },
+        "power": {
+          "failed": 428,
+          "invalid": 0,
+          "missing": 31,
+          "parsed": 7398,
+          "valid": 7398
+        },
+        "price": {
+          "failed": 0,
+          "invalid": 31,
+          "missing": 0,
+          "parsed": 7857,
+          "valid": 7826
+        }
+      },
+      "population": {
+        "audit": 7857,
+        "duplicate_removals": 0,
+        "eligible": 7826,
+        "excluded": 31,
+        "exclusions": {
+          "ZERO_TARGET": 31
+        },
+        "outlier_removals": 0,
+        "raw": 7857
+      },
+      "rows_with_null": 3085,
+      "total_nulls": 3475
+    }
+  }
+}

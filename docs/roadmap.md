@@ -16,7 +16,7 @@ See the [Phase 1 completion report](project_foundation/phase_01_completion_repor
 | Task | Objective | Deliverable | Dependencies | Acceptance criteria | Status |
 |---|---|---|---|---|---|
 | TASK-02 — Public Dataset Acquisition | Ingest the Indian used motorcycle CSV | [Versioned raw data and provenance](data_collection/task_02_public_dataset_acquisition.md) | TASK-01 and source review | Permissions, scope, quality and reproducibility documented | Complete |
-| TASK-03 — Data Cleaning | Prepare consistent records | Cleaning rules and derived dataset | TASK-02 and permitted processing | Reconcile counts and verify duplicate, null, range and target handling | Planned |
+| TASK-03 — Data Cleaning | Prepare consistent records | Cleaning rules and derived dataset | TASK-02 and permitted processing | Reconcile counts and verify duplicate, null, range and target handling | Complete. [TASK-03.1 investigation](data_cleaning/task_03_1_data_quality_investigation.md) complete. [TASK-03.2 specification](data_cleaning/cleaning_rules_v1.md) approved. [TASK-03.3–TASK-03.8 implementation and verification](data_cleaning/task_03_data_cleaning.md). |
 
 ### Historical Chotot collection sequence
 

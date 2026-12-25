@@ -1,0 +1,785 @@
+{
+  "columns": 8,
+  "cross_checks": {
+    "after_publication": 0,
+    "before_1980": 4,
+    "mileage_prefix": 1985,
+    "repeated_mileage": 1985,
+    "rpm": 11
+  },
+  "dataset_id": "ropali/used-bike-price-in-india",
+  "duplicates": {
+    "complete_predictors": {
+      "affected": 111,
+      "excess": 56,
+      "groups": 55
+    },
+    "constant_price_groups": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "different_prices": {
+      "affected": 691,
+      "excess": 412,
+      "groups": 279
+    },
+    "eligible_predictors": {
+      "affected": 687,
+      "excess": 410,
+      "groups": 277
+    },
+    "normalized": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "original": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "original_predictors": {
+      "affected": 691,
+      "excess": 411,
+      "groups": 280
+    },
+    "parsed": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    },
+    "proxy": {
+      "affected": 584,
+      "excess": 316,
+      "groups": 268
+    },
+    "same_price": {
+      "affected": 0,
+      "excess": 0,
+      "groups": 0
+    }
+  },
+  "file_size_bytes": 727407,
+  "formats": {
+    "kms_driven": {
+      "Mileage N Kmpl": {
+        "failed": 1843,
+        "missing": 0,
+        "parsed": 0,
+        "total": 1843
+      },
+      "Mileage N Kms": {
+        "failed": 118,
+        "missing": 0,
+        "parsed": 0,
+        "total": 118
+      },
+      "Mileage N-N Kmpl": {
+        "failed": 8,
+        "missing": 0,
+        "parsed": 0,
+        "total": 8
+      },
+      "Mileage N.N Kmpl": {
+        "failed": 5,
+        "missing": 0,
+        "parsed": 0,
+        "total": 5
+      },
+      "Mileage NKmpl": {
+        "failed": 11,
+        "missing": 0,
+        "parsed": 0,
+        "total": 11
+      },
+      "N Km": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 5869,
+        "total": 5869
+      },
+      "Yes Km": {
+        "failed": 3,
+        "missing": 0,
+        "parsed": 0,
+        "total": 3
+      }
+    },
+    "mileage": {
+      "(blank)": {
+        "failed": 0,
+        "missing": 738,
+        "parsed": 0,
+        "total": 738
+      },
+      "Liquid Cooled": {
+        "failed": 36,
+        "missing": 0,
+        "parsed": 0,
+        "total": 36
+      },
+      "N": {
+        "failed": 4,
+        "missing": 0,
+        "parsed": 0,
+        "total": 4
+      },
+      "N KMPL": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 1,
+        "total": 1
+      },
+      "N Kmpl": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 1843,
+        "total": 1843
+      },
+      "N Kms": {
+        "failed": 118,
+        "missing": 0,
+        "parsed": 0,
+        "total": 118
+      },
+      "N kmpl": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 4710,
+        "total": 4710
+      },
+      "N-N": {
+        "failed": 22,
+        "missing": 0,
+        "parsed": 0,
+        "total": 22
+      },
+      "N-N Kmpl": {
+        "failed": 8,
+        "missing": 0,
+        "parsed": 0,
+        "total": 8
+      },
+      "N-N kmpl": {
+        "failed": 52,
+        "missing": 0,
+        "parsed": 0,
+        "total": 52
+      },
+      "N.N Kmpl": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 5,
+        "total": 5
+      },
+      "N.N kmpl": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 71,
+        "total": 71
+      },
+      "NKmpl": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 11,
+        "total": 11
+      },
+      "Nkmpl": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 238,
+        "total": 238
+      }
+    },
+    "model_year": {
+      "N": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 7857,
+        "total": 7857
+      }
+    },
+    "power": {
+      "(blank)": {
+        "failed": 0,
+        "missing": 31,
+        "parsed": 0,
+        "total": 31
+      },
+      "N BHP": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 7,
+        "total": 7
+      },
+      "N BHP at N rpm": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 1,
+        "total": 1
+      },
+      "N Bhp": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 37,
+        "total": 37
+      },
+      "N Kw": {
+        "failed": 5,
+        "missing": 0,
+        "parsed": 0,
+        "total": 5
+      },
+      "N bhp": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 2189,
+        "total": 2189
+      },
+      "N bhp @ N,N rpm": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 4,
+        "total": 4
+      },
+      "N-N BHP (Approx., not officially announced)": {
+        "failed": 1,
+        "missing": 0,
+        "parsed": 0,
+        "total": 1
+      },
+      "N.N": {
+        "failed": 42,
+        "missing": 0,
+        "parsed": 0,
+        "total": 42
+      },
+      "N.N BHP": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 65,
+        "total": 65
+      },
+      "N.N Bhp": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 500,
+        "total": 500
+      },
+      "N.N Bhp @ N rpm": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 2,
+        "total": 2
+      },
+      "N.N KW (N.N BHP)": {
+        "failed": 3,
+        "missing": 0,
+        "parsed": 0,
+        "total": 3
+      },
+      "N.N KW (N.N Ps)": {
+        "failed": 28,
+        "missing": 0,
+        "parsed": 0,
+        "total": 28
+      },
+      "N.N PS": {
+        "failed": 125,
+        "missing": 0,
+        "parsed": 0,
+        "total": 125
+      },
+      "N.N bhp": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 4558,
+        "total": 4558
+      },
+      "N.N bhp @ N rpm": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 1,
+        "total": 1
+      },
+      "N.N bhp @ N,N rpm": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 3,
+        "total": 3
+      },
+      "N.N hp / N kW": {
+        "failed": 1,
+        "missing": 0,
+        "parsed": 0,
+        "total": 1
+      },
+      "N.N kW (N BHP)": {
+        "failed": 1,
+        "missing": 0,
+        "parsed": 0,
+        "total": 1
+      },
+      "N.N kW (N.N Ps)": {
+        "failed": 5,
+        "missing": 0,
+        "parsed": 0,
+        "total": 5
+      },
+      "N.N kW (N.NPS)": {
+        "failed": 3,
+        "missing": 0,
+        "parsed": 0,
+        "total": 3
+      },
+      "N.N kw": {
+        "failed": 32,
+        "missing": 0,
+        "parsed": 0,
+        "total": 32
+      },
+      "N.N ps": {
+        "failed": 76,
+        "missing": 0,
+        "parsed": 0,
+        "total": 76
+      },
+      "N.NPS": {
+        "failed": 36,
+        "missing": 0,
+        "parsed": 0,
+        "total": 36
+      },
+      "N.Nbhp": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 14,
+        "total": 14
+      },
+      "N.Nhp": {
+        "failed": 14,
+        "missing": 0,
+        "parsed": 0,
+        "total": 14
+      },
+      "N.NkW (N.N Ps)": {
+        "failed": 43,
+        "missing": 0,
+        "parsed": 0,
+        "total": 43
+      },
+      "N.Nps": {
+        "failed": 13,
+        "missing": 0,
+        "parsed": 0,
+        "total": 13
+      },
+      "Nbhp": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 17,
+        "total": 17
+      }
+    },
+    "price": {
+      "N": {
+        "failed": 0,
+        "missing": 0,
+        "parsed": 7857,
+        "total": 7857
+      }
+    }
+  },
+  "impact": {
+    "eligible": 7826,
+    "eligible_nulls": {
+      "kms_driven": 1983,
+      "location": 19,
+      "mileage": 975,
+      "model_name": 0,
+      "model_year": 0,
+      "owner": 0,
+      "power": 453,
+      "price": 0
+    },
+    "excluded": 31,
+    "nulls": {
+      "kms_driven": 1988,
+      "location": 19,
+      "mileage": 978,
+      "model_name": 0,
+      "model_year": 0,
+      "owner": 0,
+      "power": 459,
+      "price": 31
+    },
+    "retained": 7857,
+    "rows_changed": 7857,
+    "rows_with_null": 3085,
+    "total_nulls": 3475
+  },
+  "markers_checked": [
+    "na",
+    "n/a",
+    "none",
+    "null",
+    "nan",
+    "-",
+    "--",
+    "?",
+    "unknown",
+    "not available",
+    "nil"
+  ],
+  "missing": {
+    "blank_inclusive": {
+      "cells": 788,
+      "rows": 759
+    },
+    "empty": {
+      "cells": 61,
+      "rows": 61
+    }
+  },
+  "numeric": {
+    "kms_driven": {
+      "failed": 1988,
+      "invalid": 0,
+      "missing": 0,
+      "negative": 0,
+      "parsed": 5869,
+      "quantiles": {
+        "0.0": 0.0,
+        "0.01": 500.0,
+        "0.25": 8903.0,
+        "0.5": 17000.0,
+        "0.75": 30000.0,
+        "0.99": 95659.99999999985,
+        "1.0": 1000000.0
+      },
+      "valid": 5869,
+      "zero": 1
+    },
+    "mileage": {
+      "failed": 240,
+      "invalid": 0,
+      "missing": 738,
+      "negative": 0,
+      "parsed": 6879,
+      "quantiles": {
+        "0.0": 5.0,
+        "0.01": 5.0,
+        "0.25": 35.0,
+        "0.5": 40.0,
+        "0.75": 58.0,
+        "0.99": 95.0,
+        "1.0": 104.0
+      },
+      "valid": 6879,
+      "zero": 0
+    },
+    "model_year": {
+      "failed": 0,
+      "invalid": 0,
+      "missing": 0,
+      "negative": 0,
+      "parsed": 7857,
+      "quantiles": {
+        "0.0": 1950.0,
+        "0.01": 2003.0,
+        "0.25": 2014.0,
+        "0.5": 2016.0,
+        "0.75": 2018.0,
+        "0.99": 2021.0,
+        "1.0": 2021.0
+      },
+      "valid": 7857,
+      "zero": 0
+    },
+    "power": {
+      "failed": 428,
+      "invalid": 0,
+      "missing": 31,
+      "negative": 0,
+      "parsed": 7398,
+      "quantiles": {
+        "0.0": 7.0,
+        "0.01": 7.5,
+        "0.25": 14.3,
+        "0.5": 19.1,
+        "0.75": 24.5,
+        "0.99": 82.7,
+        "1.0": 197.3
+      },
+      "valid": 7398,
+      "zero": 0
+    },
+    "price": {
+      "failed": 0,
+      "invalid": 31,
+      "missing": 0,
+      "negative": 0,
+      "parsed": 7857,
+      "quantiles": {
+        "0.0": 0.0,
+        "0.01": 10500.0,
+        "0.25": 42000.0,
+        "0.5": 75000.0,
+        "0.75": 125000.0,
+        "0.99": 778949.9999999993,
+        "1.0": 3000000.0
+      },
+      "valid": 7826,
+      "zero": 31
+    }
+  },
+  "owner": {
+    "first owner": 6817,
+    "fourth owner or more": 73,
+    "second owner": 833,
+    "third owner": 134
+  },
+  "profiles": {
+    "kms_driven": {
+      "cardinality": 0.22922234949726358,
+      "case_only_groups": 0,
+      "collision_groups": 0,
+      "distinct": 1801,
+      "empty": 0,
+      "empty_pct": 0.0,
+      "inferred": "str",
+      "internal": 0,
+      "leading": 0,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 0,
+      "normalized_distinct": 1801,
+      "normalized_empty": 0,
+      "semantic": "km",
+      "total": 7857,
+      "trailing": 0,
+      "whitespace_only": 0
+    },
+    "location": {
+      "cardinality": 0.0715743812196989,
+      "case_only_groups": 0,
+      "collision_groups": 0,
+      "distinct": 561,
+      "empty": 19,
+      "empty_pct": 0.24182257859233805,
+      "inferred": "str",
+      "internal": 0,
+      "leading": 0,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 0,
+      "normalized_distinct": 561,
+      "normalized_empty": 19,
+      "semantic": "seller location",
+      "total": 7857,
+      "trailing": 0,
+      "whitespace_only": 0
+    },
+    "mileage": {
+      "cardinality": 0.014912057099158807,
+      "case_only_groups": 22,
+      "collision_groups": 3,
+      "distinct": 117,
+      "empty": 11,
+      "empty_pct": 0.14000254550082727,
+      "inferred": "str",
+      "internal": 0,
+      "leading": 7846,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 7846,
+      "normalized_distinct": 114,
+      "normalized_empty": 738,
+      "semantic": "km/L",
+      "total": 7857,
+      "trailing": 729,
+      "whitespace_only": 727
+    },
+    "model_name": {
+      "cardinality": 0.21942217131220568,
+      "case_only_groups": 3,
+      "collision_groups": 6,
+      "distinct": 1724,
+      "empty": 0,
+      "empty_pct": 0.0,
+      "inferred": "str",
+      "internal": 56,
+      "leading": 1,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 28,
+      "normalized": 57,
+      "normalized_distinct": 1718,
+      "normalized_empty": 0,
+      "semantic": "model description",
+      "total": 7857,
+      "trailing": 1,
+      "whitespace_only": 0
+    },
+    "model_year": {
+      "cardinality": 0.004581901489117984,
+      "case_only_groups": 0,
+      "collision_groups": 0,
+      "distinct": 36,
+      "empty": 0,
+      "empty_pct": 0.0,
+      "inferred": "int64",
+      "internal": 0,
+      "leading": 0,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 0,
+      "normalized_distinct": 36,
+      "normalized_empty": 0,
+      "semantic": "year",
+      "total": 7857,
+      "trailing": 0,
+      "whitespace_only": 0
+    },
+    "owner": {
+      "cardinality": 0.0005091001654575538,
+      "case_only_groups": 0,
+      "collision_groups": 0,
+      "distinct": 4,
+      "empty": 0,
+      "empty_pct": 0.0,
+      "inferred": "str",
+      "internal": 0,
+      "leading": 0,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 0,
+      "normalized_distinct": 4,
+      "normalized_empty": 0,
+      "semantic": "ownership category",
+      "total": 7857,
+      "trailing": 0,
+      "whitespace_only": 0
+    },
+    "power": {
+      "cardinality": 0.03475594173268592,
+      "case_only_groups": 8,
+      "collision_groups": 0,
+      "distinct": 272,
+      "empty": 31,
+      "empty_pct": 0.3945526282296042,
+      "inferred": "str",
+      "internal": 0,
+      "leading": 0,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 0,
+      "normalized_distinct": 272,
+      "normalized_empty": 31,
+      "semantic": "BHP",
+      "total": 7857,
+      "trailing": 0,
+      "whitespace_only": 0
+    },
+    "price": {
+      "cardinality": 0.20707649229986,
+      "case_only_groups": 0,
+      "collision_groups": 0,
+      "distinct": 1627,
+      "empty": 0,
+      "empty_pct": 0.0,
+      "inferred": "int64",
+      "internal": 0,
+      "leading": 0,
+      "markers": 0,
+      "nfc_changes": 0,
+      "non_ascii": 0,
+      "normalized": 0,
+      "normalized_distinct": 1627,
+      "normalized_empty": 0,
+      "semantic": "INR",
+      "total": 7857,
+      "trailing": 0,
+      "whitespace_only": 0
+    }
+  },
+  "rows": 7857,
+  "sha256": "9ec4441163abb7092e1c752f7b37a071d92a2c4ab107a5292366e2b34681975a",
+  "source_version": 1,
+  "target": {
+    "maximum_count": 1,
+    "minimum_positive": 2000.0,
+    "missing": 0,
+    "negative": 0,
+    "nonfinite": 0,
+    "nonnumeric": 0,
+    "positive": 7826,
+    "zero": 31,
+    "zero_models": 28,
+    "zero_with_empty": 0,
+    "zero_with_positive_model": 25,
+    "zero_with_predictor_null": 12,
+    "zero_years": 13
+  },
+  "text_checks": {
+    "explicit_cc": 5761,
+    "location_descriptors": 43,
+    "number_2_3_digits": 1004,
+    "price_hint": 0,
+    "year_like": 7857
+  },
+  "unresolved": [
+    "Zero-price meaning",
+    "Price stage",
+    "Vehicle identity",
+    "Seller geography",
+    "Mixed units and ranges",
+    "Cause of repeated mileage",
+    "Upstream rights"
+  ],
+  "years": {
+    "1950": 2,
+    "1970": 1,
+    "1978": 1,
+    "1982": 7,
+    "1985": 1,
+    "1986": 3,
+    "1990": 4,
+    "1991": 4,
+    "1993": 2,
+    "1994": 2,
+    "1996": 4,
+    "1997": 5,
+    "1998": 4,
+    "1999": 3,
+    "2000": 7,
+    "2001": 10,
+    "2002": 8,
+    "2003": 12,
+    "2004": 27,
+    "2005": 44,
+    "2006": 62,
+    "2007": 80,
+    "2008": 92,
+    "2009": 161,
+    "2010": 210,
+    "2011": 268,
+    "2012": 332,
+    "2013": 443,
+    "2014": 620,
+    "2015": 785,
+    "2016": 1026,
+    "2017": 1160,
+    "2018": 1101,
+    "2019": 895,
+    "2020": 380,
+    "2021": 91
+  }
+}
