@@ -1,0 +1,103 @@
+{
+  "artifact_sha256": {
+    "audit": "d8c9be796409e3c0095e57604019871ca3935bf00b0772dd00adc0cbeaf19d56",
+    "eligible": "db81b59b4ec393a70ae04e8c651f0f6a5464c8a85b5c29bd09963264936d602c",
+    "metadata": "10b738d92e702355885d8fc58c49ab95d3f2e82e751e0057ca6955116ed90de2"
+  },
+  "cleaning_report_sha256": "926ffbf1f44b09457d7545a3aafcc32572a22bedcaefa68903be36699bfa1b50",
+  "dataset": "ropali/used-bike-price-in-india",
+  "environment": {
+    "pandas": "3.1.1",
+    "python": "3.12.16",
+    "scikit_learn": "1.9.1"
+  },
+  "grouping": {
+    "complete_valid_key": [
+      "model_name",
+      "model_year",
+      "kms_driven",
+      "owner"
+    ],
+    "fallback": [
+      "model_name",
+      "model_year",
+      "kms_driven",
+      "owner",
+      "location",
+      "mileage_kmpl",
+      "power_bhp"
+    ],
+    "label": "first eligible position",
+    "null_equality": "same field only in fallback",
+    "statistics": {
+      "grouped_percent": 14.6179,
+      "grouped_records": 1144,
+      "grouped_with_missing_key": 560,
+      "groups": 7164,
+      "maximum": 8,
+      "missing_key": 1983,
+      "multi_groups": 482,
+      "pairs": 953,
+      "records": 7826,
+      "singleton_groups": 6682,
+      "singleton_records": 6682,
+      "size_histogram": {
+        "1": 6682,
+        "2": 371,
+        "3": 71,
+        "4": 21,
+        "5": 11,
+        "6": 7,
+        "8": 1
+      },
+      "size_quantiles": {
+        "0.5": 1.0,
+        "0.9": 1.0,
+        "0.95": 2.0,
+        "0.99": 3.0
+      }
+    },
+    "strategy": "Candidate C V1"
+  },
+  "grouping_report_sha256": "7a75b826f2c7ea3719814184714cafea0893ca6a0073bc8d4c31d21091afef01",
+  "limitations": [
+    "Grouping proxies may merge distinct vehicles or miss related records.",
+    "Earlier quality reports included full-population target summaries.",
+    "Historical portal coverage and observation dates are uncertain."
+  ],
+  "manifest_sha256": "b44822e15ca17c0c9606b30d8ac56eadc0d465a4580aa7f731d0e1134013e397",
+  "partitions": {
+    "development": {
+      "group_ratio": 0.7999720826353992,
+      "groups": 5731,
+      "record_ratio": 0.8020700230002555,
+      "records": 6277
+    },
+    "test": {
+      "group_ratio": 0.2000279173646008,
+      "groups": 1433,
+      "record_ratio": 0.19792997699974443,
+      "records": 1549
+    }
+  },
+  "split": {
+    "algorithm": "GroupShuffleSplit",
+    "n_splits": 1,
+    "random_state": 42,
+    "record_bounds": [
+      0.18,
+      0.22
+    ],
+    "test_size": 0.2
+  },
+  "validation": {
+    "complete_eligible_coverage": true,
+    "contained_pairs": 953,
+    "excluded_records_present": 0,
+    "group_overlap": 0,
+    "identity_mapping_verified": true,
+    "record_overlap": 0,
+    "record_ratio_accepted": true
+  },
+  "version": 1
+}

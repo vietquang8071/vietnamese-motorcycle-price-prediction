@@ -60,7 +60,8 @@ DC-03.1 through DC-03.6 are complete for local snapshots. **DC-03 remains open.*
 
 | Task | Objective | Deliverable | Dependencies | Acceptance criteria | Status |
 |---|---|---|---|---|---|
-| TASK-04 — Exploratory Data Analysis | Understand price patterns and bias | Analysis report | TASK-03 | Quantify distributions, subgroup coverage and anomalies while protecting evaluation data | Planned |
+| TASK-04 — Exploratory Data Analysis | Understand price patterns and bias | Analysis report | TASK-03 | Quantify distributions, subgroup coverage and anomalies while protecting evaluation data | In progress |
+| TASK-04.1 — EDA Design & Evaluation Data Protection | Protect evaluation data before target analysis | [Research design](data_analysis/eda_design_v1.md) and [frozen protocol](data_analysis/evaluation_split_v1.md) | TASK-03 and offline authorization | Verify production inputs and grouping, obtain approval and freeze a validated split | Complete. [Grouping evidence](data_analysis/grouping_investigation.json) and [verified freeze](data_analysis/evaluation_split_report.json). |
 | TASK-05 — Feature Engineering | Construct prediction-time inputs | Feature specification and transformations | TASK-04 and split design | Verify units, availability, leakage controls and training-only fitting | Planned |
 
 ## Phase 4 — Machine Learning
