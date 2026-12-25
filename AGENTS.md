@@ -2,17 +2,13 @@
 
 ## 1. Project Context
 
-**Project:** Vietnamese Motorcycle Price Prediction
+**Project:** Used Motorcycle Price Prediction
 
 **Repository:** `vietquang8071/vietnamese-motorcycle-price-prediction`
 
 ### Objective
 
-Develop an end-to-end, reproducible machine learning system for predicting motorcycle prices in Vietnam, supporting buyers and sellers in making informed decisions.
-
-The intended scope includes both new and used motorcycles, subject to data availability, quality, and usage permissions.
-
-The current prediction target candidate is the advertised listing price in VND, not the actual transaction price. Refer to the latest problem definition before making modeling decisions.
+Estimate observed used motorcycle prices in India in INR using the public Kaggle dataset `ropali/used-bike-price-in-india`. Follow `docs/problem_definition_v2.md` and the source-specific CSV contract. The Vietnamese Chotot workflow and V1 specification are historical.
 
 ### Development Principles
 
@@ -186,7 +182,7 @@ Follow the development pattern:
 
 ### Data Governance
 
-Chotot is the initial candidate data source.
+Use local ingestion of the approved Kaggle release for the active MVP. Record source, license evidence and checksum. Preserve Chotot restrictions for the historical workflow.
 
 Before automated collection or model training using third-party data, verify and document applicable:
 
