@@ -24,14 +24,23 @@ See the [Phase 1 completion report](project_foundation/phase_01_completion_repor
 |---|---|---|---|---|
 | DC-01 — Website Discovery | Identify candidate pages and document source behavior | V1 scope | Record source, discovery evidence and constraints | Partial evidence in DC-02. No separate report found, completion unverified |
 | DC-02 — Single Page Data Extraction | Extract a local response into Raw Data Schema V1 | Saved page and discovery findings | [DC-02.1–DC-02.10](data_collection/dc_02_single_page_extraction.md) documented and offline tests pass | Complete offline |
-| DC-03 — Governance & Multi-Page Collection Design | Produce a permissions decision and collection design | Reconcile DC-01 evidence and DC-02 findings | Record permitted uses, pagination, sampling, limits and schema drift checks | Next, open |
+| DC-03 — Governance & Multi-Page Collection Design | Produce a permissions decision and collection design | Reconcile DC-01 evidence and DC-02 findings | Record permitted uses, pagination, sampling, limits and schema drift checks | Open. Offline pipeline verified. Governance and authorized HTTP acquisition outstanding |
 | DC-04 — Pilot Data Collection | Produce a bounded pilot and collection log | DC-03 and authorization | Verify scope, provenance and collection outcomes | Planned |
 | DC-05 — Pilot Data Quality Assessment | Assess feasibility and refine V1 | DC-04 | Document target validity, feature semantics, segment coverage and decision to proceed | Planned |
 | DC-06 — Scraper Development | Build a tested collector within approved limits | DC-03 and favorable DC-05 decision | Verify collection limits, errors and schema checks | Planned |
 | DC-07 — Large-Scale Data Collection | Produce authorized raw batches | DC-06 and approval for scale | Reconcile counts, failures and sampling coverage | Planned |
 | DC-08 — Data Storage & Versioning | Identify reproducible snapshots | DC-07 and retention rules | Verify versions, provenance, access and retention controls | Planned |
 
-**DC-03.2 — Schema Contract & Schema Drift Detection** owns open finding **CR-02**. Define expected fields, types, optionality and how changes are detected and reported. Current parser checks cover known structures. No evidence establishes closure of CR-02.
+### DC-03 offline milestones
+
+| Milestone | Status and evidence |
+|---|---|
+| DC-03.1 | Complete. [Multi-page extraction and overlap experiments](../notebooks/02_multi_page_extraction.ipynb) |
+| DC-03.2 | Complete offline. [Schema v1.0](data_collection/raw_schema_v1.md) and [validation tests](../tests/test_schema.py) address CR-02 for selected fields. Unselected keys are inventoried without inferring novelty. |
+| DC-03.3 | Unverified. No separately identified scope or acceptance criteria were found in the repository. |
+| DC-03.4 | Complete. [Reusable intra-batch deduplication](data_collection/dc_03_4_deduplication.md) |
+| DC-03.5 | Complete. [Offline collector and failure handling](data_collection/dc_03_5_offline_collection.md) |
+| DC-03.6 | Complete. [Integration and reproducibility checks](data_collection/dc_03_6_integration_verification.md) |
 
 ## Phase 3 — Data Analysis
 
