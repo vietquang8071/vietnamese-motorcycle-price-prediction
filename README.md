@@ -12,6 +12,16 @@ python -m src.data_collection.kaggle_motorcycles --input /path/to/bikes.csv
 
 This offline command stores verified original bytes at `data/raw/kaggle/used_bikes_india/1/bikes.csv`. The [acquisition report](docs/data_collection/task_02_public_dataset_acquisition.md) links the manifest, profile and failure behavior.
 
+## Clean the local release
+
+TASK-03 is complete. Run from the repository root after acquisition.
+
+```bash
+python -m src.data_cleaning.motorcycles --input data/raw/kaggle/used_bikes_india/1/bikes.csv
+```
+
+The [cleaning pipeline](docs/data_cleaning/task_03_data_cleaning.md) preserves 7,857 audit records and produces 7,826 technically eligible records with positive prices. Keep the CSVs private. The [aggregate report](docs/data_cleaning/data_quality_report.json) records validation results. Training rights remain unresolved.
+
 ## Historical Vietnamese collection workflow
 
 [Problem Definition V1](docs/problem_definition.md) and the [Phase 1 report](docs/project_foundation/phase_01_completion_report.md) preserve the Vietnamese listing project. No trained model or prediction API is available.
