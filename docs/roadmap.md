@@ -42,7 +42,15 @@ See the [Phase 1 completion report](project_foundation/phase_01_completion_repor
 | DC-03.5 | Complete. [Offline collector and failure handling](data_collection/dc_03_5_offline_collection.md) |
 | DC-03.6 | Complete. [Integration and reproducibility checks](data_collection/dc_03_6_integration_verification.md) |
 
-DC-03.1 through DC-03.6 are complete for local snapshots. **DC-03 remains open.** DC-03.7 — Governance & HTTP Acquisition is pending. Automated acquisition requires a documented permissions decision.
+DC-03.1 through DC-03.6 are complete for local snapshots. **DC-03 remains open.** Automated acquisition requires a documented permissions decision.
+
+### DC-03.7 — Governance & HTTP Acquisition
+
+| Milestone | Status and evidence |
+|---|---|
+| DC-03.7.1 | [Governance review](data_collection/dc_03_7_1_governance.md) open. Exact robots.txt restrictions and collection and training permissions remain unverified. |
+| DC-03.7.2 | [HTTP Acquisition Design v1.0](data_collection/dc_03_7_2_http_design.md) documented. |
+| DC-03.7.3 | [HTTP client](data_collection/dc_03_7_3_http_client.md) complete for mocked transport tests. Chotot access remains disabled. |
 
 ## Phase 3 — Data Analysis
 

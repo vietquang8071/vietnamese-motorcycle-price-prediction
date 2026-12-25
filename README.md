@@ -35,4 +35,4 @@ Development requirements include runtime dependencies. Mandatory tests work offl
 
 ## Limitations
 
-Asking prices cannot establish actual transaction prices or collateral liquidation values. DC-03 remains open. DC-03.7 — Governance & HTTP Acquisition is pending. Automated collection and model training each require verified permission.
+Asking prices cannot establish actual transaction prices or collateral liquidation values. DC-03 remains open. The [HTTP client](docs/data_collection/dc_03_7_3_http_client.md) passed mocked tests and operates independently of the offline collector. Chotot access remains disabled pending [source permission review](docs/data_collection/dc_03_7_1_governance.md). Automated collection and model training each require verified permission.
