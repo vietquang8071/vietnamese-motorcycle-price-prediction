@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import os
+import stat
 from pathlib import Path
 
 import pandas as pd
@@ -177,7 +179,8 @@ def test_traceability(fault):
         split.record_identities(**frames)
 
 
-def test_synthetic_release(tmp_path, monkeypatch):
+@pytest.fixture
+def synthetic_release(tmp_path, monkeypatch):
     from src.data_cleaning import motorcycles
 
     raw = tmp_path / split.RAW
@@ -192,13 +195,56 @@ def test_synthetic_release(tmp_path, monkeypatch):
     report = tmp_path / motorcycles.OUTPUTS["report"]
     monkeypatch.setattr(split, "SOURCE_SHA256", digest)
     monkeypatch.setattr(split, "REPORT_SHA256", hashlib.sha256(report.read_bytes()).hexdigest())
-    x, ids = split.load_verified(tmp_path)
+    return tmp_path
+
+
+@pytest.mark.parametrize("loader", ["load_verified_derived", "load_verified"])
+def test_derived_loading_never_opens_raw(synthetic_release, monkeypatch, loader):
+    raw = synthetic_release / split.RAW
+    original_open = Path.open
+
+    def guard(path, *args, **kwargs):
+        if path == raw:
+            pytest.fail("Derived loading opened the raw release")
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", guard)
+    x, ids = getattr(split, loader)(synthetic_release)
     assert list(x) == list(SCHEMA)[:-1]
     assert x.location.tolist() == ["NA"]
     assert ids.eligible_position.tolist() == [1]
+
+
+@pytest.mark.parametrize("key", ["report", "audit", "metadata", "eligible"])
+def test_derived_loader_rejects_corruption(synthetic_release, key):
+    (synthetic_release / split.OUTPUTS[key]).write_bytes(b"drift")
+    with pytest.raises(ValueError, match="checksum"):
+        split.load_verified_derived(synthetic_release)
+
+
+def test_derived_loader_rejects_redirect_to_raw(synthetic_release):
+    path = synthetic_release / split.OUTPUTS["eligible"]
+    path.unlink()
+    path.symlink_to(synthetic_release / split.RAW)
+    with pytest.raises(ValueError, match="Unsafe"):
+        split.load_verified_derived(synthetic_release)
+
+
+def test_optional_raw_verification(synthetic_release):
+    raw = synthetic_release / split.RAW
+    split.verify_raw(synthetic_release)
     raw.write_bytes(b"drift")
     with pytest.raises(ValueError, match="checksum"):
-        split.load_verified(tmp_path)
+        split.verify_raw(synthetic_release)
+    raw.unlink()
+    x, ids = split.load_verified_derived(synthetic_release)
+    assert len(x) == len(ids) == 1
+
+
+@pytest.mark.skipif(os.name != "posix", reason="Requires POSIX permission bits")
+def test_private_manifest_permissions(tmp_path):
+    split.publish_manifest(tmp_path, manifest(), identities(), split.candidates(example()).C)
+    assert stat.S_IMODE((tmp_path / split.MANIFEST_PATH).stat().st_mode) == 0o600
 
 
 def test_combined_closure_with_two_repeated_exact_groups():

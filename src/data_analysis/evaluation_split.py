@@ -67,19 +67,39 @@ def record_identities(audit: pd.DataFrame, metadata: pd.DataFrame,
     return metadata.loc[keep, IDENTITY].reset_index(drop=True)
 
 
-def load_verified(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Check the pinned release and return only predictors and separate identities."""
-    report = json.loads(_verified_bytes(root / OUTPUTS["report"], REPORT_SHA256))
+def _derived_path(root: Path, relative: Path) -> Path:
+    path = root.resolve() / relative
+    if path.resolve() != path:
+        raise ValueError(f"Unsafe derived input: {relative}")
+    return path
+
+
+def _cleaning_report(root: Path) -> dict:
+    path = _derived_path(root, OUTPUTS["report"])
+    return json.loads(_verified_bytes(path, REPORT_SHA256))
+
+
+def verify_raw(root: Path) -> None:
+    """Explicitly verify the raw release only when raw access is authorized."""
+    report = _cleaning_report(root)
     raw = _verified_bytes(root / RAW, SOURCE_SHA256)
     rows = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     if (next(rows, None) != report["input_columns"]
             or sum(1 for _ in rows) != report["input_rows"]):
         raise ValueError("Raw CSV contract mismatch")
-    return _derived(root, report)
+
+
+def load_verified_derived(root: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return predictors and identities from verified TASK-03 outputs only."""
+    return _derived(root, _cleaning_report(root))
+
+
+# Keep the original entry point derived-only. Raw verification requires opt-in.
+load_verified = load_verified_derived
 
 
 def _derived(root: Path, report: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
-    frames = {key: read_artifact(root / spec["path"], spec)
+    frames = {key: read_artifact(_derived_path(root, Path(spec["path"])), spec)
               for key, spec in report["artifacts"].items()}
     identities = record_identities(**frames)
     return frames["eligible"][PREDICTORS], identities
@@ -209,7 +229,7 @@ def _freeze_bytes(path: Path, data: bytes) -> str:
 
 def prepare_v1(root: Path) -> tuple[bytes, bytes]:
     """Validate the approved draw in memory using only derived TASK-03 inputs."""
-    cleaning = json.loads(_verified_bytes(root / OUTPUTS["report"], REPORT_SHA256))
+    cleaning = _cleaning_report(root)
     evidence = root / REPORT_PATH.with_name("grouping_investigation.json")
     reference = json.loads(_verified_bytes(evidence, GROUPING_SHA256))
     x, ids = _derived(root, cleaning)
