@@ -1,0 +1,28 @@
+{
+  "dataset_id": "ropali/used-bike-price-in-india",
+  "title": "Used Bike Prices In India",
+  "platform": "Kaggle",
+  "source_url": "https://www.kaggle.com/datasets/ropali/used-bike-price-in-india",
+  "publisher": "ropali",
+  "source_version": 1,
+  "source_updated_utc": "2021-10-11T02:37:55.52Z",
+  "acquired_utc": "2026-12-25T14:16:25.831031+00:00",
+  "original_filename": "bikes.csv",
+  "raw_path": "data/raw/kaggle/used_bikes_india/1/bikes.csv",
+  "schema_version": "1",
+  "target_column": "price",
+  "target_currency": "INR",
+  "license": "CC0-1.0",
+  "license_evidence_url": "https://api.kaggle.com/v1/datasets/view/ropali/used-bike-price-in-india",
+  "usage": "Publisher designates CC0. Upstream portal rights are unverified. Raw redistribution lacks project approval.",
+  "method": "Local CSV from Kaggle version 1, verified against archive member checksum",
+  "limitations": [
+    "Sampling frame unknown",
+    "Price stage unknown",
+    "No vehicle identifier"
+  ],
+  "rows": 7857,
+  "columns": 8,
+  "file_size_bytes": 727407,
+  "sha256": "9ec4441163abb7092e1c752f7b37a071d92a2c4ab107a5292366e2b34681975a"
+}

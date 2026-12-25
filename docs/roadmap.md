@@ -1,13 +1,13 @@
 # Project roadmap
 
-Phase 1 is complete. Phase 2 has verified the offline collection pipeline. Planned deliverables below describe acceptance conditions. Automated collection and training each require documented permission for that use.
+Phase 1 is complete. Phase 2 has acquired the Indian Kaggle release. The historical Vietnamese pipeline has offline verification. Planned deliverables below describe acceptance conditions. Automated collection and training each require documented permission for that use.
 
 ## Phase 1 — Project Foundation
 
 | Task | Objective | Deliverable | Dependencies | Acceptance criteria | Status |
 |---|---|---|---|---|---|
 | TASK-00 — Repository Initialization | Establish reproducible work practices | [Repository guide](project_foundation/task_00_repository_initialization.md) | Project scope | Structure, setup, tests, workflow and privacy rules documented | Complete |
-| TASK-01 — Problem Definition | Define the buyer and seller use case | [Problem Definition V1](problem_definition.md) | TASK-00 | Target, observation, evaluation, scope and open decisions defined | Complete for V1 |
+| TASK-01 — Problem Definition | Define the buyer and seller use case | [V2](problem_definition_v2.md) and [historical V1](problem_definition.md) | TASK-00 | Target, observation, evaluation, scope and open decisions defined | Complete for V1 and V2 |
 
 See the [Phase 1 completion report](project_foundation/phase_01_completion_report.md).
 
@@ -15,21 +15,23 @@ See the [Phase 1 completion report](project_foundation/phase_01_completion_repor
 
 | Task | Objective | Deliverable | Dependencies | Acceptance criteria | Status |
 |---|---|---|---|---|---|
-| TASK-02 — Data Collection | Obtain authorized listing observations | Versioned raw dataset and provenance | TASK-01 and source review | Permissions, scope, quality and reproducibility documented | In progress |
+| TASK-02 — Public Dataset Acquisition | Ingest the Indian used motorcycle CSV | [Versioned raw data and provenance](data_collection/task_02_public_dataset_acquisition.md) | TASK-01 and source review | Permissions, scope, quality and reproducibility documented | Complete |
 | TASK-03 — Data Cleaning | Prepare consistent records | Cleaning rules and derived dataset | TASK-02 and permitted processing | Reconcile counts and verify duplicate, null, range and target handling | Planned |
 
-### TASK-02 collection sequence
+### Historical Chotot collection sequence
+
+Unfinished Chotot work is deferred for the active MVP. Live collection remains blocked by unresolved governance.
 
 | Task | Objective and expected deliverable | Dependencies | Acceptance criteria | Status |
 |---|---|---|---|---|
 | DC-01 — Website Discovery | Identify candidate pages and document source behavior | V1 scope | Record source, discovery evidence and constraints | Partial evidence in DC-02. No separate report found, completion unverified |
 | DC-02 — Single Page Data Extraction | Extract a local response into Raw Data Schema V1 | Saved page and discovery findings | [DC-02.1–DC-02.10](data_collection/dc_02_single_page_extraction.md) documented and offline tests pass | Complete offline |
 | DC-03 — Governance & Multi-Page Collection Design | Produce a permissions decision and collection design | Reconcile DC-01 evidence and DC-02 findings | Record permitted uses, pagination, sampling, limits and schema drift checks | Open. Offline pipeline verified. Governance and authorized HTTP acquisition outstanding |
-| DC-04 — Pilot Data Collection | Produce a bounded pilot and collection log | DC-03 and authorization | Verify scope, provenance and collection outcomes | Planned |
-| DC-05 — Pilot Data Quality Assessment | Assess feasibility and refine V1 | DC-04 | Document target validity, feature semantics, segment coverage and decision to proceed | Planned |
-| DC-06 — Scraper Development | Build a tested collector within approved limits | DC-03 and favorable DC-05 decision | Verify collection limits, errors and schema checks | Planned |
-| DC-07 — Large-Scale Data Collection | Produce authorized raw batches | DC-06 and approval for scale | Reconcile counts, failures and sampling coverage | Planned |
-| DC-08 — Data Storage & Versioning | Identify reproducible snapshots | DC-07 and retention rules | Verify versions, provenance, access and retention controls | Planned |
+| DC-04 — Pilot Data Collection | Produce a bounded pilot and collection log | DC-03 and authorization | Verify scope, provenance and collection outcomes | Deferred |
+| DC-05 — Pilot Data Quality Assessment | Assess feasibility and refine V1 | DC-04 | Document target validity, feature semantics, segment coverage and decision to proceed | Deferred |
+| DC-06 — Scraper Development | Build a tested collector within approved limits | DC-03 and favorable DC-05 decision | Verify collection limits, errors and schema checks | Deferred |
+| DC-07 — Large-Scale Data Collection | Produce authorized raw batches | DC-06 and approval for scale | Reconcile counts, failures and sampling coverage | Deferred |
+| DC-08 — Data Storage & Versioning | Identify reproducible snapshots | DC-07 and retention rules | Verify versions, provenance, access and retention controls | Deferred |
 
 ### DC-03 offline milestones
 
@@ -67,7 +69,7 @@ Confirm training rights and finalize evaluation configuration before model devel
 
 | Task | Objective | Deliverable | Dependencies | Acceptance criteria | Status |
 |---|---|---|---|---|---|
-| TASK-06 — Baseline Model | Establish reference performance | Reproducible benchmark | TASK-05 and evaluation protocol | Record validation metrics on defined splits | Planned |
+| TASK-06 — Baseline Models | Establish reference performance | Reproducible benchmark | TASK-05 and evaluation protocol | Record validation metrics on defined splits | Planned |
 | TASK-07 — Model Training & Optimization | Compare candidates | Experiment records and selected candidate | TASK-06 | Justify selection against baseline without using final test outcomes | Planned |
 | TASK-08 — Model Evaluation & Error Analysis | Assess generalization | Held-out evaluation report | TASK-07 | Report final metrics, subgroup support and failure cases | Planned |
 | TASK-09 — Model Explainability | Explain predictions | Interpretation report | TASK-08 | Document influential inputs, examples and limits on causal claims | Planned |

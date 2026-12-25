@@ -1,22 +1,20 @@
-# Vietnamese Motorcycle Price Prediction
+# Used Motorcycle Price Prediction
 
-This project aims to help motorcycle buyers and sellers in Vietnam compare advertised asking prices. The proposed system uses supervised tabular regression to estimate `listing_price` in Vietnamese dong (VND) for one listing. New and used motorcycles are in scope, subject to pilot data quality and coverage.
+The active MVP estimates the observed price of a used motorcycle in India in INR using tabular data from Kaggle. Buyers and sellers are the intended users. The price stage and sampling frame are unknown. Historical Indian records cannot establish current values or predictive validity in Vietnam. See [Problem Definition V2](docs/problem_definition_v2.md) and the [roadmap](docs/roadmap.md).
 
-## Objectives
+## Acquire the dataset
 
-- Collect motorcycle listings from approved sources.
-- Build a reproducible data processing pipeline.
-- Perform exploratory data analysis and statistical analysis.
-- Develop and evaluate machine learning models.
-- Investigate factors associated with motorcycle prices.
+Download **version 1** from the [approved Kaggle dataset](https://www.kaggle.com/datasets/ropali/used-bike-price-in-india/versions/1) using Download, then extract `bikes.csv`. From the repository root after setup, run
 
-## Project Roadmap
+```bash
+python -m src.data_collection.kaggle_motorcycles --input /path/to/bikes.csv
+```
 
-The [five-phase roadmap](docs/roadmap.md) covers Project Foundation, Data Engineering, Data Analysis, Machine Learning and Production.
+This offline command stores verified original bytes at `data/raw/kaggle/used_bikes_india/1/bikes.csv`. The [acquisition report](docs/data_collection/task_02_public_dataset_acquisition.md) links the manifest, profile and failure behavior.
 
-## Project Status
+## Historical Vietnamese collection workflow
 
-[Phase 1](docs/project_foundation/phase_01_completion_report.md) is complete. [Problem Definition V1](docs/problem_definition.md) defines the prediction task. Phase 2 supports [offline multi-page collection](docs/data_collection/dc_03_5_offline_collection.md), including per-page validation and intra-batch deduplication. No trained model or prediction API is available.
+[Problem Definition V1](docs/problem_definition.md) and the [Phase 1 report](docs/project_foundation/phase_01_completion_report.md) preserve the Vietnamese listing project. No trained model or prediction API is available.
 
 DC-03.1 through DC-03.6 are complete for the offline scope. [DC-03.3 — Collection Pipeline Design](docs/data_collection/dc_03_3_collection_design.md) documents the implemented workflow and links each milestone to its evidence. [DC-03.6 verification](docs/data_collection/dc_03_6_integration_verification.md) reproduced 110 observations and 100 distinct listing IDs from five saved pages. The [notebook](notebooks/02_multi_page_extraction.ipynb) requires those local snapshots.
 
@@ -35,6 +33,6 @@ python -m pytest tests/ -v
 
 Development requirements include runtime dependencies. Mandatory tests work offline without private data. Local regressions skip when their snapshots are absent. See the [repository guide](docs/project_foundation/task_00_repository_initialization.md) for setup details.
 
-## Limitations
+## Historical source restrictions
 
 Asking prices cannot establish actual transaction prices or collateral liquidation values. DC-03 remains open. The [HTTP client](docs/data_collection/dc_03_7_3_http_client.md) blocks Chotot access pending [source permission review](docs/data_collection/dc_03_7_1_governance.md). Automated collection and model training each require verified permission.
